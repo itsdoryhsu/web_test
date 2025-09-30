@@ -36,6 +36,8 @@
 html {
     font-size: 16px;
     scroll-behavior: smooth;
+    background-color: var(--bg-light) !important; /* Ensure light background for Line preview */
+    color: var(--text-dark) !important; /* Ensure text is visible */
 }
 
 body {
