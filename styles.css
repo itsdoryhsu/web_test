@@ -560,20 +560,6 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
-/* ========================================
-   DARK MODE SUPPORT
-======================================== */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text-dark: #f6f8f7;
-        --text-light: #112117;
-        --bg-light: #112117;
-        --bg-dark: #f6f8f7;
-        --bg-section: #1A2D20;
-        --border-light: rgba(32, 223, 108, 0.3);
-        --border-dark: rgba(32, 223, 108, 0.2);
-    }
-}
 
 /* ========================================
    ACCESSIBILITY IMPROVEMENTS
