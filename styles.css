@@ -24,6 +24,7 @@
 
     --font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
     --max-width: 960px;
+    --prize-bg-color: #ecd6c3; /* Warm beige matching the voucher card (rightmost) */
     --border-radius: 0.5rem;
     --border-radius-lg: 1rem;
     --spacing-xs: 0.5rem;
@@ -31,6 +32,9 @@
     --spacing-md: 1.5rem;
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
+    /* 可替換的 hero 背景色（範例：Soft Sage） */
+    --hero-bg: #e8f3e6;
+    --hero-text-color: #0b2540;
 }
 
 html {
@@ -212,8 +216,10 @@ h1, h2, h3, h4, h5, h6 {
 /* Hero Section - Background Full Screen within Hero only */
 .hero-section {
     position: relative;
-    background-color: var(--bg-section);
-    min-height: 70vh;
+    /* 使用可替換變數作為背景 */
+    background: var(--hero-bg);
+    /* 減少 30% 的高度：原 70vh -> 49vh */
+    min-height: 49vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -259,6 +265,89 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
+/* New hero grid layout: desktop two-column (text left, image right) */
+.hero-grid {
+    width: 100%;
+    max-width: calc(var(--max-width) + 200px);
+    display: grid;
+    /* 兩欄視覺對稱：50% / 50% */
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--spacing-md) / 1.2);
+    align-items: center;
+    /* 更緊湊的上下內距 */
+    padding: calc(var(--spacing-lg) / 1.4) var(--spacing-sm);
+}
+
+.hero-text {
+    /* Center title and CTA within the hero column */
+    text-align: center;
+    background: transparent;
+    transform: none;
+    padding: 0 var(--spacing-sm);
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-text .hero-title,
+.hero-text .hero-description {
+    color: var(--hero-text-color);
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    line-height: 1.05;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-description {
+    font-size: 1.125rem;
+    color: var(--text-gray);
+    margin-bottom: var(--spacing-lg);
+}
+
+.cta-button.cta-large {
+    background: linear-gradient(180deg,var(--primary-color),var(--primary-hover));
+    box-shadow: 0 10px 20px rgba(32,223,108,0.18);
+    color: #fff;
+    padding: 0.875rem 2rem;
+    border-radius: 999px;
+    font-weight: 900;
+}
+
+/* Hero image placeholder and styling */
+.hero-image-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm);
+}
+
+.hero-image-inner {
+    width: 100%;
+    /* 放大圖片視覺比例以接近文字區塊視覺重心 */
+    max-width: 900px;
+    /* 16:9 顯示比例 */
+    aspect-ratio: 16/9;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    background: linear-gradient(180deg,#f6fbf7,#eaf7ef);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 40px rgba(2,18,9,0.08);
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 .hero-description {
     font-size: 1rem;
     color: var(--text-gray);
@@ -299,15 +388,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .prize-image[data-prize="smartphone"] {
-    background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvvWs0sZPzyjNDyoNua-8UUb9U4Zub3thGu6Ym2eNJfIUOfaXCmBlFPnkci9TLV6APM58iSIXoAbuD1p53LyHX_gAG2EH41C3mczqjDHcpr1wtyZ2AZr8BCziO8afPFMoEV0CQSiUq4ZtxaYgIqCrlgndqQyYEfG5Zrp60cFVOd_2rEsuzNQvcoBz0HXEPTzAD8JqEYgeaBaVYEWvMqp0iNdKYsnMh53q7pKHUBbed6JVC-7a50mtYXRAGsucldRPyLC0hNhElA8k");
+    /* 本地 iPhone 圖片 */
+    background-image: url("iphone.png");
+    /* 統一使用 prize 卡片背景色（若圖片有透明背景會顯示此色） */
+    background-color: var(--prize-bg-color);
 }
 
 .prize-image[data-prize="smartwatch"] {
-    background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBgy_h_k_LJt4azfU79IF3800HwkSPZKNZIkG3QfUdHEVTt1uKz_3HTNDLtL0nMWjkiw81w6mYGaUyVMmXgDfEsukNChW5M71pjdR5VdzVZTt3GGzBJxMwViHq7NjLSdkUzyay55rE28pD0kfRFDkEgD6QsoXy08gqF7x400aj5GuiYszaIqhLetVnzAnCWPvbI-_eRrmTlbZgWFqeWVxUmd8zwi78MikIQMTDnISlRnyehQXg3sMc7Syuu3VBkr-HmsmIGvKA8oFQ");
+    /* 本地 GARMIN 圖片 (PNG) */
+    background-image: url("garmin_watch.png");
+    background-color: var(--prize-bg-color);
 }
 
 .prize-image[data-prize="voucher"] {
     background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDeQtpDkEV-uAK-sHwP-YNWy2L2eN2A0lkaZdDzXvWzG2mz3Vl0ECRsFG6zgU7twNuoR9witK4KpX1-9V9dChgdgggsR-zNLVpGkE_eYO2CqFVXrCvEQyjtJIeyXNN_voYhRC_8D4RLnsqqjwE-wWJ-0V1fgboil_D5vMWwTnxy4YRmp3fT5jIGFCDiKeAoJtOga9kwMoldbWCl4WB62_4S31iL6E37IAjmW0jL_rWNUKehhmki13X9wGDsfpUQ0LBtyS1YA882sxg");
+    background-color: var(--prize-bg-color);
 }
 
 .prize-content {
@@ -365,6 +460,41 @@ h1, h2, h3, h4, h5, h6 {
     gap: var(--spacing-sm);
 }
 
+/* Responsive adjustments */
+@media (max-width: 880px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        padding: calc(var(--spacing-lg) / 1.4) var(--spacing-sm);
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+        text-align: center;
+    }
+
+    .hero-text {
+        text-align: center;
+        transform: none;
+        max-width: 100%;
+    }
+
+    .hero-image-inner {
+        max-width: 100%;
+        aspect-ratio: 16/9;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .cta-button.cta-large {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}
+
 .faq-item {
     border: 1px solid var(--border-light);
     border-radius: var(--border-radius-lg);
@@ -388,6 +518,12 @@ h1, h2, h3, h4, h5, h6 {
     padding: 0 var(--spacing-sm) var(--spacing-sm);
     color: var(--text-gray);
     display: none;
+}
+
+/* Make FAQ question font-size same as answer for parity */
+.faq-question {
+    font-size: 0.875rem; /* same as .faq-answer */
+    color: var(--text-dark);
 }
 
 .faq-item.open .faq-answer {
